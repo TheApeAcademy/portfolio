@@ -1,6 +1,6 @@
 # Joshua Bankole: portfolio
 
-Portfolio of Joshua Bankole, QA automation engineer and developer: products, the QA lab, client work, CV.
+Portfolio of Joshua Bankole, full-stack developer: products, the QA lab, client work, CV.
 
 **Live:** https://joshuabankole.vercel.app
 
@@ -9,8 +9,8 @@ Portfolio of Joshua Bankole, QA automation engineer and developer: products, the
 | Path | What it is |
 |---|---|
 | `site/` | **The live site.** Static HTML, deployed as is (`vercel.json` serves `site/`, no build step) |
-| `site/index.html` | The page, including the CV overlay (PDF and Word download) |
-| `site/docs/` | `Joshua_Bankole_CV.pdf`, the Champzz PRD and other documents linked from the page |
+| `site/index.html` | The page, as plain HTML; `site/site.js` runs the tabs, filters and "read more" |
+| `site/docs/` | The four CVs (built by `scripts/cv`), the Champzz PRD and other documents linked from the page |
 | `site/img/` | Screenshots, product images and the social preview image |
 | `src/`, `public/` | An earlier React + Vite version, kept for reference; not deployed |
 
