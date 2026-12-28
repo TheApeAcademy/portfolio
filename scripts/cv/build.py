@@ -1,4 +1,4 @@
-"""Writes the CVs to site/docs (three in English, one in Spanish), each as a one-page A4 PDF and Word file.
+"""Writes the CVs to site/docs (three in English, one in Spanish), each as an A4 PDF and Word file.
 Needs: python-docx, Playwright for Node with Chromium, LibreOffice (only to count the Word pages).
 Fonts: python scripts/cv/build.py FONT_DIR, where FONT_DIR holds @fontsource/dm-sans and @fontsource/plus-jakarta-sans."""
 import re, sys, html, subprocess, pathlib, tempfile
@@ -21,23 +21,24 @@ def parts(text):
 def rich(text): return "".join(f"<b>{html.escape(t)}</b>" if k == "b" else f'<a href="{html.escape(u)}">{html.escape(t)}</a>' if k == "a" else html.escape(t) for t, k, u in parts(text))
 
 def page(cv):
+    SIZE, tight = cv.get('size', 10.5), 'size' in cv
     face = "".join(f"@font-face{{font-family:'{n}';font-weight:{w};src:url('file://{FONTS}/{d}/files/{d}-latin-{w}-normal.woff2')}}" for n, d, ws in (("DM Sans", "dm-sans", (400, 500, 700)), ("Jakarta", "plus-jakarta-sans", (700,))) for w in ws)
     out = [f"""<!doctype html><html lang="{cv.get('lang', 'en')}"><meta charset="utf-8"><title>{NAME} CV: {cv['title']}</title><style>{face}
-@page{{size:A4;margin:0}}*{{box-sizing:border-box}}body{{margin:0;width:210mm;padding:13mm 16mm 0;font:400 {SIZE}pt/1.36 'DM Sans';color:#1d1d1f}}a{{color:#0066cc;text-decoration:none}}
+@page{{size:A4;margin:{'11.5mm 15mm' if tight else '14mm 16mm'}}}*{{box-sizing:border-box}}body{{margin:0;font:400 {SIZE}pt/{1.31 if tight else 1.36} 'DM Sans';color:#1d1d1f}}a{{color:#0066cc;text-decoration:none}}
 h1{{font:700 23pt/1.1 Jakarta;margin:0;letter-spacing:-.02em}}.t{{color:#0066cc;font-weight:500;font-size:12pt;margin:1mm 0 1.4mm}}.c{{font-size:9.4pt;color:#48484a}}
-h2{{font:700 9pt/1 Jakarta;letter-spacing:.09em;text-transform:uppercase;margin:3.6mm 0 1.8mm;padding-bottom:1.2mm;border-bottom:.3mm solid #d2d2d7}}p{{margin:0 0 .5mm}}
-h3{{font:700 {SIZE}pt/1.36 'DM Sans';margin:0;display:flex;justify-content:space-between;gap:5mm}}h3 span{{font-weight:400;color:#6e6e73;white-space:nowrap}}.s{{color:#6e6e73;font-size:9.4pt}}.j{{margin-bottom:1.9mm}}
-ul{{margin:.4mm 0 0;padding-left:4.2mm}}li{{margin:0 0 .35mm}}</style><body><h1>{NAME}</h1><p class="t">{cv['title']}</p><p class="c">{cv.get('place', PLACE)}</p><p class="c">{rich(CONTACT)}</p><p class="c">{rich(cv['links'])}</p>
+h2{{font:700 9pt/1 Jakarta;letter-spacing:.09em;text-transform:uppercase;margin:{3 if tight else 3.6}mm 0 1.6mm;padding-bottom:1.2mm;border-bottom:.3mm solid #d2d2d7}}p{{margin:0 0 .5mm}}
+h3{{font:700 {SIZE}pt/{1.31 if tight else 1.36} 'DM Sans';margin:0;display:flex;justify-content:space-between;gap:5mm}}h3 span{{font-weight:400;color:#6e6e73;white-space:nowrap}}.s{{color:#6e6e73;font-size:9.4pt}}.j{{margin-bottom:{1.5 if tight else 1.9}mm}}
+h2,h3,.s{{break-after:avoid}}li{{break-inside:avoid}}ul{{margin:.4mm 0 0;padding-left:4.2mm}}li{{margin:0 0 .35mm}}</style><body><h1>{NAME}</h1><p class="t">{cv['title']}</p><p class="c">{cv.get('place', PLACE)}</p><p class="c">{rich(CONTACT)}</p><p class="c">{rich(cv['links'])}</p>
 <h2>{cv.get('heads', HEADS)[0]}</h2><p>{rich(cv['profile'])}</p><h2>{cv.get('heads', HEADS)[1]}</h2>"""]
     out += [f"<p><b>{html.escape(a)}:</b> {html.escape(b)}</p>" for a, b in cv["skills"]]
     for head, jobs in cv["sections"] + [cv.get("education", EDUCATION)]:
         out.append(f"<h2>{head}</h2>")
         for t, when, sub, pts in jobs:
-            out.append(f'<div class="j"{"" if pts else " style=margin-bottom:.4mm"}>' + (f'<h3>{html.escape(t)}<span>{when}</span></h3>' if t else '') + (f'<p{" class=s" if t else ""}>{rich(sub)}</p>' if sub else "") + ("<ul>" + "".join(f"<li>{rich(p)}</li>" for p in pts) + "</ul>" if pts else "") + "</div>")
+            out.append(f'<div class="j"{"" if pts else " style=margin-bottom:.4mm"}><h3>{html.escape(t)}<span>{when}</span></h3>' + (f'<p class="s">{rich(sub)}</p>' if sub else "") + ("<ul>" + "".join(f"<li>{rich(p)}</li>" for p in pts) + "</ul>" if pts else "") + "</div>")
     return "".join(out) + "</body></html>"
 
 def word(cv, path):
-    d = Document(); s = d.sections[0]; s.page_width, s.page_height = Mm(210), Mm(297); s.left_margin = s.right_margin = Mm(17); s.top_margin = Mm(13); s.bottom_margin = Mm(11)
+    d = Document(); s = d.sections[0]; s.page_width, s.page_height = Mm(210), Mm(297); s.left_margin = s.right_margin = Mm(17); s.top_margin = Mm(13); s.bottom_margin = Mm(13)
     st = d.styles["Normal"]; st.font.name = "Calibri"; st.element.rPr.rFonts.set(qn("w:eastAsia"), "Calibri"); st.font.size = Pt(11); st.paragraph_format.space_after = Pt(1); st.paragraph_format.space_before = Pt(0); st.paragraph_format.line_spacing = 1.0
     for n, z in (("Title", 22), ("Heading 1", 10.5), ("Heading 2", 11)):
         h = d.styles[n]; h.font.name = "Calibri"; h.font.size = Pt(z); h.font.bold = True; h.font.color.rgb = RGBColor(0x1D, 0x1D, 0x1F); f = h.element.rPr.rFonts
@@ -66,17 +67,16 @@ def word(cv, path):
     for name, jobs in cv["sections"] + [cv.get("education", EDUCATION)]:
         head(name)
         for i, (t, when, sub, pts) in enumerate(jobs):
-            if not t: put(d.add_paragraph(), sub).paragraph_format.space_before = Pt(3); continue
             p = d.add_paragraph(style="Heading 2"); p.add_run(t); p.paragraph_format.tab_stops.add_tab_stop(Mm(176), WD_TAB_ALIGNMENT.RIGHT); r = p.add_run("\t" + when); r.bold = False; r.font.color.rgb = RGBColor(0x5A, 0x5A, 0x5F)
-            if i and pts: p.paragraph_format.space_before = Pt(5)
-            if sub: put(d.add_paragraph(), sub, 10, True)
+            if i: p.paragraph_format.space_before = Pt(5)
+            if sub: q = put(d.add_paragraph(), sub, 10, True); q.paragraph_format.keep_with_next = bool(pts)
             for x in pts: q = put(d.add_paragraph(style="List Bullet"), x); q.paragraph_format.space_after = Pt(1); q.paragraph_format.left_indent = Mm(5); q.paragraph_format.first_line_indent = Mm(-4)
     d.save(path)
 
-SIZE = 10.5; names = []
+names = []
 for key, cv in CVS.items():
     n = cv.get("file", f"Joshua_Bankole_{key}_CV"); names.append(n); (TMP / f"{n}.html").write_text(page(cv)); word(cv, OUT / f"{n}.docx")
-js = f"""const{{chromium}}=require('playwright');(async()=>{{const b=await chromium.launch();for(const n of {names!r}){{const p=await b.newPage({{viewport:{{width:794,height:1123}}}});await p.goto('file://{TMP}/'+n+'.html');await p.evaluate(()=>document.fonts.ready);console.log(n,'text ends at',Math.round(await p.evaluate(()=>document.body.lastElementChild.getBoundingClientRect().bottom)),'of 1123');await p.pdf({{path:'{OUT}/'+n+'.pdf',preferCSSPageSize:true,printBackground:true,tagged:true}})}}await b.close()}})()"""
+js = f"""const{{chromium}}=require('playwright');(async()=>{{const b=await chromium.launch();for(const n of {names!r}){{const p=await b.newPage({{viewport:{{width:794,height:1123}}}});await p.goto('file://{TMP}/'+n+'.html');await p.evaluate(()=>document.fonts.ready);await p.pdf({{path:'{OUT}/'+n+'.pdf',preferCSSPageSize:true,printBackground:true,tagged:true}})}}await b.close()}})()"""
 subprocess.run(["node", "-e", js], check=True); subprocess.run(["soffice", "--headless", "--convert-to", "pdf", "--outdir", TMP, *[OUT / f"{n}.docx" for n in names]], check=True, capture_output=True)
 for n in names:
     for kind, f in (("PDF", OUT / f"{n}.pdf"), ("Word", TMP / f"{n}.pdf")): print(n, kind, re.search(r"Pages:\s+(\d+)", subprocess.run(["pdfinfo", f], capture_output=True, text=True).stdout)[1], "page(s)")
