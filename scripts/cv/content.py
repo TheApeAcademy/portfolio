@@ -17,6 +17,8 @@ EDUCATION = ("Education and training", [
 ])
 CLIENTS = "Delivered **12 client websites and applications across 8 industries**, including a paid children's ministry platform, Malik's Aroma (London perfume oils), Malaak (abayas) and Hot Chef (restaurant)."
 
+EARLIER = ("", "", "**Earlier:** Python developer, trading bots (Mar – Dec 2024); Ape Academy, my first product (Jan 2025)", [])
+
 CVS = {
 "Developer": dict(
     title="Software Developer · Full-Stack Web",
@@ -29,10 +31,11 @@ CVS = {
         ("Quality and delivery", "Playwright, Vitest, pgTAP, Selenium, GitHub Actions, Git, Vercel, Claude Code"),
     ],
     sections=[("Experience", [
-        ("Founder and developer, Zebraish Studio", "2026 – Present", "Websites and full-stack web applications for clients, and my own products · [zebraish.com](https://zebraish.com)", [
+        ("Founder and developer, Zebraish Studio", "Jun 2025 – Present", "Websites and full-stack web applications for clients, and my own products · [zebraish.com](https://zebraish.com)", [
             CLIENTS,
             "Typical delivery from two weeks: I design the PostgreSQL schema with Row-Level Security on every table, build, test, deploy and hand over.",
         ]),
+        EARLIER,
     ]), ("Products I built", [
         ("Champzz: platform for kids' clubs and children's ministries", "Launched Nov 2026", f"Founder and developer · Next.js, TypeScript, Supabase, Three.js, Playwright, pgTAP · {CHAMPZZ}", [
             "**Over 500 kids on the platform.** Began as a paid build for a ministry in Abuja; now a SaaS for kids' clubs and ministries.",
@@ -62,7 +65,7 @@ CVS = {
         ("Malik's Aroma: 3D shop for a London perfume oil house", "Client · 2026", f"Next.js, Three.js, Blender, Python · {MALIK}", [
             "**A live 3D bottle that customers can turn** travels down the page of a shop with 44 oils, with smoke drawn in the browser.",
             "**Modelled and rendered his bottles in Blender with Python scripts**, matching the crown, label and glass of the real ones.",
-            "In progress: a 3-minute 3D film for his counter screen, with falling bottles and silk driven by simulated physics.",
+            "Now making a 3-minute 3D film for his counter screen, with falling bottles and silk driven by simulated physics.",
         ]),
         ("Champ Town: the 3D world inside Champzz", "2026", f"Founder and developer · Three.js, TypeScript, Next.js · {TOWN}", [
             "**A town kids can walk around in the browser**, with homes, a school, animals, weather, voices and a night mode, inside a platform with over 500 kids.",
@@ -73,9 +76,10 @@ CVS = {
             "**First visit is about 550 KB,** and the whole story switches to pictures if 3D cannot run.",
         ]),
     ]), ("Experience", [
-        ("Founder and developer, Zebraish Studio", "2026 – Present", None, [
+        ("Founder and developer, Zebraish Studio", "Jun 2025 – Present", None, [
             "Delivered **12 client websites and applications across 8 industries**, from first idea to handover.",
         ]),
+        EARLIER,
     ])]),
 
 "QA": dict(
@@ -103,9 +107,10 @@ CVS = {
             "**QA Scout, a live bot** that checks any page for broken links and 30 security, accessibility and SEO rules, then writes the bug reports.",
         ]),
     ]), ("Development experience", [
-        ("Founder and developer, Zebraish Studio", "2026 – Present", "Next.js, React, TypeScript, Supabase · [zebraish.com](https://zebraish.com)", [
-            "Delivered **12 client websites and applications across 8 industries**; built, tested and handed over each one.",
+        ("Founder and developer, Zebraish Studio", "Jun 2025 – Present", "Next.js, React, TypeScript, Supabase · [zebraish.com](https://zebraish.com)", [
+            "Delivered **12 client websites and applications across 8 industries**, built and tested.",
         ]),
+        EARLIER,
     ])]),
 }
 
@@ -136,9 +141,10 @@ CVS["ES"] = dict(
             "**QA Scout, un bot en producción** que revisa cualquier página y redacta los informes de defectos.",
         ]),
     ]), ("Experiencia en desarrollo", [
-        ("Fundador y desarrollador, Zebraish Studio", "2026 – actualidad", "Next.js, React, TypeScript, Supabase · [zebraish.com](https://zebraish.com)", [
+        ("Fundador y desarrollador, Zebraish Studio", "jun 2025 – actualidad", "Next.js, React, TypeScript, Supabase · [zebraish.com](https://zebraish.com)", [
             "**12 webs y aplicaciones para clientes en 8 sectores**, construidas, probadas y entregadas.",
         ]),
+        ("", "", "**Antes:** desarrollador Python, bots de trading (mar – dic 2024); Ape Academy, mi primer producto (ene 2025)", []),
     ])],
     education=("Formación", [
         ("Grado (BSc) en Ciberseguridad, Precious Cornerstone University, Ibadan", "2022 – 2026", None, []),
