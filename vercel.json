@@ -3,5 +3,8 @@
   "installCommand": "echo skip",
   "buildCommand": "echo static",
   "outputDirectory": "site",
-  "cleanUrls": true
+  "cleanUrls": true,
+  "redirects": [
+    { "source": "/docs/Joshua_Bankole_CV.pdf", "destination": "/docs/Joshua_Bankole_Developer_CV.pdf", "permanent": false }
+  ]
 }

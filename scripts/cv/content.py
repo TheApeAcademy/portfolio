@@ -108,3 +108,39 @@ CVS = {
         ]),
     ])]),
 }
+
+CVS["ES"] = dict(
+    lang="es", file="Joshua_Bankole_CV_ES", heads=("Perfil", "Competencias"), place="Abuja, Nigeria · Disponible para trabajo en remoto o reubicación",
+    title="Ingeniero de Automatización QA y Evaluación de IA",
+    links=f"{SITE.replace('.app)', '.app/es)')} · Evidencias: {QA_REPO}",
+    profile="Ingeniero de QA que también desarrolla. Pruebo productos reales en producción con cada rol de usuario y registro cada ejecución, defecto y resultado en un repositorio público. Automatizo con Playwright (TypeScript) y Selenium (Java) y evalúo código escrito por IA. Fundador de Zebraish Studio, graduado en Ciberseguridad.",
+    skills=[
+        ("Automatización", "Playwright (TypeScript), Selenium 4 (Java 21), Cucumber (BDD), JUnit 5, Vitest, GitHub Actions"),
+        ("API, seguridad y datos", "Postman, Newman, REST, OWASP API Top 10, control de acceso, pgTAP, PostgreSQL, Supabase"),
+        ("Diseño de pruebas", "planes basados en riesgo, valores límite, tablas de decisión, pairwise, exploratorias, WCAG 2.1 AA"),
+        ("Desarrollo", "TypeScript, Next.js, React, Node.js, Supabase, Three.js, Blender con Python, Claude Code"),
+        ("Idiomas", "inglés profesional (idioma de trabajo), español básico, en aprendizaje"),
+    ],
+    sections=[("Experiencia en QA", [
+        ("Champzz: QA de mi propia plataforma en producción", "nov – dic 2026", f"Playwright, pgTAP, PostgreSQL, Supabase · {CHAMPZZ}", [
+            "**0 filas filtradas en 68 tablas y 5 roles** en producción, en una plataforma con más de 500 niños.",
+            "**5 defectos encontrados** (4 medios, 1 bajo), entre ellos abuso del registro y una fuga de información.",
+            "**Ambas suites de nuevo en verde:** 21 fallos analizados, 0 bugs del producto.",
+        ]),
+        ("This or That: QA previo al lanzamiento con agentes de IA", "dic 2026", f"Playwright, axe-core, SQL, Claude Code · {TOT}", [
+            "**Encontré y corregí un fallo crítico antes del lanzamiento** que permitía a cualquier usuario hacerse administrador.",
+            "**123 de 124 comprobaciones superadas** en una suite de cuatro agentes que dirigí.",
+        ]),
+        ("Frameworks y herramientas de QA", "2026", "[qa-scout.vercel.app](https://qa-scout.vercel.app)", [
+            "**168 pruebas con Playwright** y **18 escenarios con Selenium** en Java (16 en CI, 2 necesitan credenciales).",
+            "**QA Scout, un bot en producción** que revisa cualquier página y redacta los informes de defectos.",
+        ]),
+    ]), ("Experiencia en desarrollo", [
+        ("Fundador y desarrollador, Zebraish Studio", "2026 – actualidad", "Next.js, React, TypeScript, Supabase · [zebraish.com](https://zebraish.com)", [
+            "**12 webs y aplicaciones para clientes en 8 sectores**, construidas, probadas y entregadas.",
+        ]),
+    ])],
+    education=("Formación", [
+        ("Grado (BSc) en Ciberseguridad, Precious Cornerstone University, Ibadan", "2022 – 2026", None, []),
+        ("Prácticas SIWES, NIIT Abuja: ciberoperaciones e IA", "abr 2025 – oct 2025", None, []),
+    ]))
